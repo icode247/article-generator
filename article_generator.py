@@ -18,8 +18,8 @@ class BrightDataScraper:
             args=["@brightdata/mcp"],
             env={
                 "API_TOKEN": os.getenv("BRIGHT_DATA_API_TOKEN"),
-                "WEB_UNLOCKER_ZONE": "mcp_unlocker",
-                "BROWSER_ZONE": "scraping_browser1",
+                "WEB_UNLOCKER_ZONE": os.getenv("WEB_UNLOCKER_ZONE"),
+                "BROWSER_ZONE": os.getenv("BROWSER_ZONE"),
             },
         )
         
@@ -133,8 +133,8 @@ class ContentScraper:
             args=["@brightdata/mcp"],
             env={
                 "API_TOKEN": os.getenv("BRIGHT_DATA_API_TOKEN"),
-                "WEB_UNLOCKER_ZONE": "mcp_unlocker",
-                "BROWSER_ZONE": "scraping_browser1",
+                "WEB_UNLOCKER_ZONE": os.getenv("WEB_UNLOCKER_ZONE", "mcp_unlocker"),
+                "BROWSER_ZONE": os.getenv("BROWSER_ZONE", "scraping_browser1"),
             },
         )
         
